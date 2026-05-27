@@ -1,0 +1,6 @@
+madler@@zlib
+lz4@@lz4
+google@@snappy
+jemalloc@@jemalloc
+libevent@@libevent
+weidai11@@cryptopp

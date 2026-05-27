@@ -1,0 +1,14 @@
+# Build artefacts and editor cruft
+__pycache__/
+*.pyc
+*.pyo
+*.swp
+.DS_Store
+.vscode/
+.idea/
+
+# Don't ship the build script itself or this file
+build_docker.sh
+.dockerignore
+
+# data/README.md is fine; nothing else under data/ except centrised_db should be present

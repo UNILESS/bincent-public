@@ -1,0 +1,32 @@
+# ── Never commit the signature DB ──────────────────────────────────────────
+# The prepared centrised_db is distributed via Zenodo / the Docker image, NOT git.
+# build_docker.sh hard-links it into data/centrised_db before `docker build`.
+data/centrised_db/
+data/*.tar
+data/*.tar.gz
+data/*.tar.zst
+data/*.pkl
+data/*.jsonl
+
+# ── Docker build temp context (created by build_docker.sh) ──────────────────
+.docker-build-*/
+
+# ── Python / build artefacts ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ── Detection outputs ───────────────────────────────────────────────────────
+/tmp/bincent_demo/
+*_detection.json
+*_verification.json
+results/
+
+# ── Editor / OS cruft ───────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+.DS_Store

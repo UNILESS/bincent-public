@@ -1,0 +1,34 @@
+# Canonical library repos: one repo per line.
+# If another OSS result's matched tokens are largely (e.g. >=50%) covered by one of these
+# (checked against initialSigs, pre-purge), that result is removed.
+#
+# Requirement: entries must be standalone libraries. Do not register repos that
+# bundle other OSS (e.g. redis@@redis); doing so can mask a bundled library
+# (e.g. jemalloc) as "covered" by the canonical and cause false negatives.
+#
+# Example: openssl@@openssl -> ProtonVPN (embeds OpenSSL) will be filtered out.
+# Example: v8@@v8 -> weolar@@miniblink49, mongodb@@mongo (embed V8) will be filtered out.
+# For example.
+
+openssl@@openssl
+
+# Standalone libraries (so bundlers do not mask them)
+imp@@dnsmasq
+tytso@@e2fsprogs
+LuaDist@@unzip
+Quagga@@quagga
+mkj@@dropbear
+
+# General-purpose libraries
+madler@@zlib
+curl@@curl
+FFmpeg@@FFmpeg
+sqlite@@sqlite
+lua@@lua
+glennrp@@libpng
+pnggroup@@libpng
+lz4@@lz4
+libexpat@@libexpat
+libevent@@libevent
+jemalloc@@jemalloc
+qunixorg@@readline

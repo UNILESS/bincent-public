@@ -1,0 +1,9 @@
+# Pin lief exactly: ELF/PE feature extraction is version-sensitive,
+# the paper's numbers were produced with 0.17.1.
+lief==0.17.1
+tqdm>=4.60.0
+# nltk supplies the English-word corpus used by the library-name anchor
+# recovery to reject common-word anchors. Without it, anchor matching admits
+# spurious English-word matches. Download corpora after install:
+#   python -m nltk.downloader words wordnet omw-1.4
+nltk>=3.8

@@ -11,6 +11,9 @@ bincent-public/
 │   └── verify.py               # internal P3 stage (enrichment / fork / containment)
 ├── config/                     # canonical-repo and common-token lists
 ├── data/README.md              # centrised_db layout (DB lives inside the Docker image)
+├── data/benchmark_labels/      # published and re-audited labels of the benchmark
+├── data/provenance_probe/      # the 993 sampled binaries behind the provenance figure
+├── data/evaluation_reports/    # reports of BinCENT on the benchmark and the firmware images
 ├── examples/                   # 3 EuroS&P benchmark binaries + run_demo.sh
 ├── requirements.txt
 └── LICENSE
@@ -110,9 +113,12 @@ Environment variables:
 
 ## 5. Expected output
 
-Running detection on the three bundled binaries against the published
-centrised_db should reproduce the following counts (precision is computed
-against the EuroS&P benchmark GT):
+Running detection on the bundled binaries against the published
+centrised_db should reproduce the following output (two of the three
+binaries are shown). The `TP` count and the `Precision` line are the
+detector's own tally of the candidates it accepted and rejected; they are not
+a comparison with the benchmark labels. For the labels and the scored reports,
+see section 7.
 
 ```text
 $ docker run --rm -v "$(pwd)/examples/targetBin:/work" uniless/bincent-public:latest \
@@ -153,4 +159,15 @@ published `uniless/bincent-public:latest` image digest.
 | `bincent/verify.py`  | internal P3 stage (enrichment / fork / containment) |
 | `config/`            | canonical-repo and common-token tables |
 | `data/centrised_db/` | externally distributed signature DB |
+| `data/benchmark_labels/` | published and re-audited labels of the 35 benchmark binaries, with the changed entries and their evidence |
+| `data/provenance_probe/` | list of the 993 sampled binaries behind the provenance figure |
+| `data/evaluation_reports/` | reports of BinCENT in the evaluation of the paper (benchmark and firmware), with their verdicts |
 | `examples/`          | bundled binaries + `run_demo.sh` |
+
+## 7. Data of the evaluation
+
+`data/benchmark_labels/` holds the two label sets of the benchmark. `data/evaluation_reports/` holds the repositories that
+BinCENT reports for each benchmark binary with their verdicts and, for the firmware images, the reported
+(image, repository) pairs with their labels. Each folder has a README that describes its files. These reports come
+from the configuration evaluated in the revised paper. The detector in `bincent/` and the Docker image are the
+version of the original submission, so running them does not reproduce these reports exactly.

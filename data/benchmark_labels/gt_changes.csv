@@ -1,0 +1,43 @@
+program,component,label_name,builds,change,reason,evidence
+db_bench,bzip2,bzip2,N,removed,Dynamic link,Our build links it dynamically (NEEDED libbz2.so.1.0) and contains no string owned by bzip2. The entry stays for the stripped build of the benchmark.
+db_bench,FiniteStateEntropy,finitestateentropy,N,removed,Not linked,"Our build defines no FSE_*, HUF_* or ZSTD_* symbol; the stripped build of the benchmark links zstd statically and keeps the entry."
+db_bench,gflags,gflags,N,removed,Not linked,No matching symbol and no string owned by gflags in our build.
+db_bench,jemalloc,jemalloc,N,removed,Not linked,Our build contains no symbol and no string owned by jemalloc. The entry stays for the stripped build of the benchmark.
+db_bench,lz4,lz4,N,removed,Not linked,Our build defines no LZ4_* symbol and holds neither of the two decoding tables of LZ4. The stripped build of the benchmark holds both tables and keeps the entry.
+db_bench,snappy,snappy,N,removed,Not linked,No matching symbol and no string owned by snappy in our build.
+db_bench,zenfs,zenfs,N,removed,Not linked,No matching symbol and no string owned by zenfs in our build.
+db_bench,zlib,zlib,N,removed,Dynamic link,Our build links it dynamically (NEEDED libz.so.1) and contains no string owned by zlib. The entry stays for the stripped build of the benchmark.
+db_bench,zstd,zstd,N,removed,Not linked,No matching symbol and no string owned by zstd in our build.
+dosbox_core_libretro.so,opus-tools,opus-tools,"S, N",removed,Other component,"The binary contains the libopus codec, not the opus-tools command-line programs."
+dosbox_core_libretro.so,SDL-1.2,sdl-1.2,N,removed,Dynamic link,Our build links it dynamically (NEEDED libSDL-1.2.so.0) and contains no string owned by SDL-1.2.
+dosbox_core_libretro.so,SDL_net,sdl_net,N,removed,Dynamic link,Our build links it dynamically (NEEDED libSDL_net-1.2.so.0) and contains none of the error strings of SDL_net.
+eth_sc,cryptopp,cryptopp,N,removed,Not linked,No matching symbol and no string owned by Crypto++ in our build.
+eth_sc,secp256k1,secp256k1,N,removed,Not linked,Our build contains no symbol and no string of secp256k1. The stripped build of the benchmark contains its error messages and keeps the entry.
+nano_node,zstd,zstd,"S, N",removed,Not linked,"Declared in the build manifest only: the non-stripped build defines no zstd symbol, and the stripped build holds neither the frame magic number of zstd nor three of its error messages (e.g., Unknown frame descriptor) that the stripped db_bench, which links zstd, holds."
+turbobench,folly,facebook_folly,"S, N",removed,Not in source,Not in the source tree of TurboBench.
+turbobench,glza,glza,N,removed,Not linked,No matching symbol and no string owned by glza in our build.
+turbobench,lizard,lizard,N,removed,Disabled,"Disabled in the Makefile, whose comment names a conflict with the FSE/HUF code of zstd; our build defines no Lizard symbol. The entry stays for the stripped build of the benchmark."
+turbobench,pysap,pysap,N,removed,Not linked,Our build defines no symbol of the SAP compression code. The entry stays for the stripped build of the benchmark.
+ChronoEngine.dll,Bullet,bullet3,S,added,,The collision engine of Chrono embeds the Bullet sources: the DLL holds more than 130 run-time type names of classes with the prefix bt.
+db_bench,LevelDB,leveldb,"S, N",added,,"The program is a tool of RocksDB. RocksDB descends from LevelDB and keeps code that originates there: every symbol is in the namespace rocksdb, but the stripped binary holds 24 of 25 error messages of the LevelDB source (e.g., bad block handle)."
+dosbox_core_libretro.so,GLib,glib,S,added,,"Statically embedded in the stripped build of the benchmark: 1,827 strings owned by GLib, among them GObject signal and GValue messages. Our non-stripped build contains one such string and does not receive the entry."
+grpc_csharp_ext.dll,cctz,cctz,S,added,,"gRPC vendors the time library of Abseil, which embeds cctz: eight distinct run-time type names in the namespace cctz."
+grpc_csharp_ext.dll,OpenSSL,openssl,S,added,,"gRPC statically bundles BoringSSL, which descends from OpenSSL and keeps code that originates there (e.g., the CRYPTOGAMS assembly modules with their OpenSSL attribution strings)."
+hyriseSystemTest,asio,asio,S,added,,"Hyrise links Boost.Asio, the distribution of asio inside Boost: the stripped binary holds the three error-category names of asio (asio.misc, asio.netdb, asio.addrinfo) and 173 run-time type names in the namespace boost::asio."
+k4arecord.dll,fmt,fmt,S,added,,"Embedded through the bundled spdlog (run-time type names such as fmt::FormatError); the same code is in k4a.dll, whose published list contains fmt."
+kvrocks,LevelDB,leveldb,"S, N",added,,"kvrocks uses RocksDB. RocksDB descends from LevelDB and keeps code that originates there: every symbol is in the namespace rocksdb, but the stripped binary holds 20 of 25 error messages of the LevelDB source (e.g., bad block handle)."
+kvrocks,lua-cjson,lua-cjson,"S, N",added,,Bundled with the Lua runtime (ENABLE_CJSON_GLOBAL).
+kvrocks,lua-cmsgpack,lua-cmsgpack,"S, N",added,,Bundled with the Lua runtime (32 functions of lua_cmsgpack.c).
+kvrocks,Redis,redis,"S, N",added,,"kvrocks is a Redis-compatible store and holds functions ported from Redis (e.g., redisLrand48 and redisBitpos); no source file of Redis is compiled in as a whole."
+libclamavd.dll,YARA,yara,S,added,,"ClamAV integrates the YARA rule engine (since version 0.99): the binary holds error messages of the YARA rule compiler (e.g., wrong use of anonymous string and loop nesting limit exceeded)."
+nano_node,asio,asio,"S, N",added,,"nano links Boost.Asio, the distribution of asio inside Boost: both builds hold the three error-category names of asio, and the stripped binary holds 137 run-time type names in the namespace boost::asio."
+nano_node,LevelDB,leveldb,"S, N",added,,"nano uses RocksDB. RocksDB descends from LevelDB and keeps code that originates there: every symbol is in the namespace rocksdb, but the stripped binary holds 24 of 25 error messages of the LevelDB source (e.g., bad block handle)."
+pagespeed_automatic_test,gflags,gflags,S,added,,"29 strings owned by gflags (e.g., show help on all flags)."
+pagespeed_automatic_test,libjpeg,libjpeg,S,added,,"The binary holds libjpeg-turbo, which descends from the IJG libjpeg and keeps code that originates there."
+pagespeed_automatic_test,nanopb,nanopb,S,added,,"Error strings of pb_decode and pb_encode (e.g., varint overflow, invalid wire_type)."
+replay-sorcery,SDL,sdl,"S, N",added,,ReplaySorcery bundles SDL2 in dep/sdl2/ (696 exported SDL_* functions in the stripped build).
+tendisplus,LevelDB,leveldb,"S, N",added,,"Tendis uses RocksDB. RocksDB descends from LevelDB and keeps code that originates there: every symbol is in the namespace rocksdb, but the stripped binary holds 24 of 25 error messages of the LevelDB source (e.g., bad block handle)."
+tendisplus,lua-cjson,lua-cjson,"S, N",added,,"Tendis is a Redis-compatible store that bundles Lua with cjson: both builds hold option names and error messages of lua-cjson (e.g., encode_sparse_array and Cannot serialise, excessive nesting)."
+tendisplus,Redis,redis,"S, N",added,,"Tendis is a Redis-compatible store and holds functions ported from Redis in its namespace redis_port (60 functions, e.g., the HyperLogLog code); no source file of Redis is compiled in as a whole."
+yuzu-cmd,asio,asio,S,added,,"yuzu links Boost.Asio, the distribution of asio inside Boost: the stripped binary holds the three error-category names of asio and 32 run-time type names in the namespace boost::asio."
+yuzu-cmd,Boost,boost,S,added,,"Statically embedded: 59 run-time type names in the namespace boost, 27 of them outside boost::asio (e.g., boost::intrusive and boost::system); the published list names only boost_crc."
